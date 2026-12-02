@@ -54,12 +54,9 @@ or migrating. **Fully quit and restart Blender after replacing an installation.*
 [Troubleshooting](https://github.com/blankglyph/vg-rules/blob/main/docs/troubleshooting.md) ·
 [Support: GitHub Issues](https://github.com/blankglyph/vg-rules/issues)
 
-The November 19 0.1.4 candidate passed hosted verification on Windows x64,
-Linux x64 and macOS Apple Silicon with Blender 4.2.1, 4.2.23 and 5.2.0, and on
-macOS Intel with 4.2.1 and 4.2.23. It passed Windows GUI checks on all three
-versions.
+Version 0.1.5 is in development. The [verification guide](https://github.com/blankglyph/vg-rules/blob/main/docs/verification.md)
+records the checks for each build.
 Blender 5.2.0 has no official macOS Intel build and is unsupported there.
-[Verification results and scope](https://github.com/blankglyph/vg-rules/blob/main/docs/verification.md).
 The runtime needs only file permission for presets;
 it has no external dependencies, network calls, registration requirement or custom updater.
 

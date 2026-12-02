@@ -1,21 +1,16 @@
 # VG Rules submission materials
 
-Prepared for version **0.1.4**, an unpublished development build. The published
-release remains **0.1.2**. The last verified extension ZIP is under
-`dist/blender_extensions/`. The package has not yet been submitted for
-platform review.
+The listing and quick start cover **0.1.5**, an unpublished development build.
+The published release is **0.1.2**. Submit 0.1.5 after hosted verification,
+Windows GUI checks and product captures cover the final archive hashes.
 
-The November 19 candidate requires Blender **4.2.1 or later**. Both ZIPs came
-from the [hosted verification run](https://github.com/blankglyph/vg-rules/actions/runs/44666038856).
+The November 19 **0.1.4** candidate requires Blender **4.2.1 or later**.
+Both ZIPs came from the [hosted verification run](https://github.com/blankglyph/vg-rules/actions/runs/44666038856).
 All eleven hosted checks, three Windows GUI runs and the local release gate
 passed for those exact installer hashes. See the [compliance report](COMPLIANCE.md).
 
 The listing and bundled quick start link to the guides on the canonical `main`
 branch.
-
-The manifest and quick-start template now use the `blankglyph` GitHub URLs.
-The new extension hash requires fresh hosted and Windows GUI verification and
-product captures before submission.
 
 | Material | Use |
 | --- | --- |
@@ -23,12 +18,12 @@ product captures before submission.
 | [images/thumbnail.png](images/thumbnail.png) | Existing cube icon, reused unchanged; 1920 × 1920 PNG |
 | [images/preview.png](images/preview.png) | Preview Rule from the installed November 19 extension |
 | [images/apply.png](images/apply.png) | Apply Rule from the same installed extension |
-| [capture.json](capture.json) | Extension hash, synthetic scene results and screenshot hashes |
+| [capture.json](capture.json) | 0.1.4 extension hash, synthetic scene results and screenshot hashes |
 | [COMPLIANCE.md](COMPLIANCE.md) | Passing platform and GUI report for the November 19 installer hashes |
-| [compliance.json](compliance.json) | Machine-readable release-gate result |
-| [verification-results.json](verification-results.json) | Eleven hosted stage records |
-| [gui-results.json](gui-results.json) | Three Windows GUI records with checkpoint screenshot hashes |
-| [QUICK_START.txt](QUICK_START.txt) | Rendered quick start with updated GitHub support and documentation links |
+| [compliance.json](compliance.json) | Machine-readable 0.1.4 release-gate result |
+| [verification-results.json](verification-results.json) | Eleven hosted 0.1.4 stage records |
+| [gui-results.json](gui-results.json) | Three 0.1.4 Windows GUI records with checkpoint screenshot hashes |
+| [QUICK_START.txt](QUICK_START.txt) | Rendered 0.1.5 quick start |
 
 Read the compliance report before submitting. All eleven supported hosted
 platform/version pairs and the local GUI checks must pass against the final ZIP.

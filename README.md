@@ -8,12 +8,12 @@ This is the canonical development repository for VG Rules.
 - Assign all vertices to groups at weight 1.0, with optional side and Mirror settings.
 - Save rules in the `.blend` file and exchange JSON presets.
 
-Development build **0.1.4** requires Blender **4.2.1 or later**. It includes the
+Development build **0.1.5** requires Blender **4.2.1 or later**. It includes the
 standalone regex worker, list-row selection fixes and Delete Prefix as the first
-and default Delete match type. The November 19 candidate passed all eleven
-hosted checks and three Windows GUI runs. The extension with updated GitHub
-links needs fresh verification before submission. See the
-[compliance report](submission/COMPLIANCE.md) and [changelog](CHANGELOG.md).
+and default Delete match type. Version 0.1.5 uses the updated GitHub links and
+needs fresh release verification before submission. The November 19 results
+cover the 0.1.4 candidate. See the [compliance report](submission/COMPLIANCE.md)
+and [changelog](CHANGELOG.md).
 
 The [Blender 5.3 verification report](docs/blender-5.3.md) records additional
 Windows x64 checks of the earlier 0.1.4 rebuild. The published release remains
@@ -100,8 +100,8 @@ python build_extension.py --blender "C:\Program Files\Blender Foundation\Blender
 
 The builders produce:
 
-- `dist/vg_rules-0.1.4.zip`: the Gumroad add-on, including `bl_info`.
-- `dist/blender_extensions/vg_rules-0.1.4.zip`: the extension, including
+- `dist/vg_rules-0.1.5.zip`: the Gumroad add-on, including `bl_info`.
+- `dist/blender_extensions/vg_rules-0.1.5.zip`: the extension, including
   `blender_manifest.toml` and an extension-specific `QUICK_START.txt`, and
   omitting `bl_info`.
 

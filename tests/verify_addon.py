@@ -4,6 +4,7 @@
 """Blender integration tests, using a disposable factory-startup scene."""
 
 from pathlib import Path
+from types import SimpleNamespace
 import json
 import re
 import sys
@@ -100,6 +101,34 @@ for _ in range(2):
 assert bpy.ops.vgr.preview(scope='ALL') == {'CANCELLED'}
 assert bpy.ops.vgr.apply(scope='ALL') == {'CANCELLED'}
 print("PASS: registration and new scenes start empty; no bundled-rule restore operator")
+
+for list_name, entry, add_text in (
+    ('RULE', "object rule", "empty object rule"),
+    ('KEEP', "Keep pattern", "protect matching vertex groups"),
+    ('DELETE', "Delete pattern", "removal when you apply the rule"),
+    ('ASSIGNMENT', "assignment", "weight 1.0"),
+):
+    for action, expected in (
+        ('ADD', add_text),
+        ('REMOVE', f"Remove the selected {entry}"),
+        ('UP', f"Move the selected {entry} up"),
+        ('DOWN', f"Move the selected {entry} down"),
+    ):
+        properties = SimpleNamespace(list_name=list_name, action=action)
+        assert expected in addon.VGR_OT_edit_list.description(bpy.context, properties)
+
+for selected, expected in ((True, "each selected mesh"), (False, "choose its mesh")):
+    properties = SimpleNamespace(selected=selected)
+    assert expected in addon.VGR_OT_add_rule.description(bpy.context, properties)
+
+for operator in (addon.VGR_OT_preview, addon.VGR_OT_apply):
+    for scope, expected in (('ACTIVE', "the selected rule"), ('ALL', "all enabled rules")):
+        properties = SimpleNamespace(scope=scope)
+        assert expected in operator.description(bpy.context, properties)
+
+assert "JSON preset" in bpy.ops.vgr.import_rules.get_rna_type().description
+assert "JSON preset" in bpy.ops.vgr.export_rules.get_rna_type().description
+print("PASS: operator tooltips describe the action, rule list, and scope")
 
 reset()
 obj = mesh_object("Keep Only Test")

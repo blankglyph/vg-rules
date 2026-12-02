@@ -1,9 +1,9 @@
 # Install VG Rules
 
-Requires Blender **4.2.1 or later**. The **0.1.4** resubmission candidate
-includes the standalone worker, list-row selection fixes and Delete Prefix as
-the first and default Delete match type. Use the [compliance report](../submission/COMPLIANCE.md)
-to identify the verified installer hashes. The published release remains 0.1.2.
+Requires Blender **4.2.1 or later**. The **0.1.5** development build includes the
+standalone worker, list-row selection fixes and Delete Prefix as the first and
+default Delete match type. The published release is 0.1.2. See the
+[verification guide](verification.md) for the status of the development build.
 Blender 5.2.0 has no official macOS Intel build and is unsupported there.
 
 The [5.3 report](blender-5.3.md) covers the earlier 0.1.4 build tested on Windows
@@ -12,7 +12,7 @@ x64. Previous ZIPs are preserved under `dist/history/0.1.4/`.
 ## Extension package
 
 1. [Build the extension ZIP](../README.md#build) from the current source, or use a
-   ZIP verified against that source. Keep `vg_rules-0.1.4.zip` compressed.
+   ZIP verified against that source. Keep `vg_rules-0.1.5.zip` compressed.
    The extension builder writes `dist/blender_extensions/`; its output is separate
    from the Gumroad installer.
 2. Open **Preferences > Get Extensions > top-right menu > Install from Disk**.

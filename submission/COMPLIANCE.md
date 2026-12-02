@@ -1,7 +1,7 @@
 # VG Rules compliance report
 
-This report covers the November 19 candidate at the hashes below. The extension
-with updated GitHub links requires fresh release-gate evidence.
+This report covers the November 19 **0.1.4** candidate at the hashes below.
+Development build **0.1.5** requires fresh release-gate evidence.
 
 Version: **0.1.4**. Submission-ready: **YES**.
 Generated UTC: 2026-11-20T03:21:05.783155+00:00

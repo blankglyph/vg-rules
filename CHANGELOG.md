@@ -1,18 +1,28 @@
 # Changelog
 
-## 0.1.4 (2026-10-29, development build)
+## 0.1.5 (2026-12-02, development build)
 
-GitHub username update (2026-12-01):
-
+- Set both installer versions to 0.1.5. Blender Extensions lists 0.1.4 as approved.
 - Update repository and support links to `blankglyph/vg-rules` in the manifest,
   quick start, guides and submission materials. Generate Actions run links from
   the workflow's GitHub server and repository.
-- Pass all 25 packaging and release-gate tests with Blender 4.2.23. Build the
-  extension in a temporary directory, pass Blender's official validator and
-  verify the website and quick-start links inside the ZIP.
-- The November 19 evidence covers the installer hashes recorded below. The
-  extension with the updated links needs fresh hosted results, Windows GUI
-  results and product captures before submission.
+- Add tooltips that explain what rule-list buttons add, remove, or move. Explain
+  which objects Add Selected uses, what New Rule creates, what Export saves,
+  and which rules the Preview and Apply buttons run.
+
+Both installers built locally, and Blender 4.2.23 validated the extension.
+All 25 packaging and release-gate tests and all eleven Windows x64 headless
+stages passed with Blender 4.2.23. Tooltip checks passed in both the source
+and the installed extension. The headless run also covered installer
+switching, update, restart and uninstall.
+
+- Local extension SHA-256 is `ba848f4d853a97d7369b60fcbb9236f5a18ee429e90cfe557799ce8a9c6e1167`.
+- Local classic add-on SHA-256 is `3b533f5867c6047c2cba064814906244191ff249c39c823a54606f77fbdef51b`.
+
+Submission requires fresh hosted results, Windows GUI results and product
+captures for the 0.1.5 archive hashes.
+
+## 0.1.4 (2026-10-29, development build)
 
 Resubmission candidate (2026-11-19):
 

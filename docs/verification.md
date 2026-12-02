@@ -1,13 +1,13 @@
 # Verification and release gate
 
-The [November 19 0.1.4 candidate](../submission/COMPLIANCE.md) passed the
-local release gate. GitHub Actions built both installers, and local verification used
-the same archive bytes. The updated GitHub links change the extension ZIP hash.
-The rebuilt extension needs fresh hosted and Windows GUI results and product
-captures before submission. The [changelog](../CHANGELOG.md) records which
-builds each check covers.
+Development build **0.1.5** needs fresh hosted and Windows GUI results and
+product captures before submission. The [changelog](../CHANGELOG.md) records
+the checks run for 0.1.5.
 
-| Check | Latest recorded result | Scope |
+The [November 19 0.1.4 candidate](../submission/COMPLIANCE.md) passed the local
+release gate using the archive bytes built by GitHub Actions.
+
+| Check | Recorded 0.1.4 result | Scope |
 | --- | --- | --- |
 | Packaging and gate tests | 25 passed with Blender 4.2.23 | Includes official validator rejection and archive/source checks |
 | Hosted integration, runtime and restart suites | All eleven supported platform/version pairs passed | Both final ZIPs, including installed read-only and offline operation |

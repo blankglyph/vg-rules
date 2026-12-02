@@ -19,7 +19,7 @@
 bl_info = {
     "name": "VG Rules",
     "author": "Blank Glyph",
-    "version": (0, 1, 4),
+    "version": (0, 1, 5),
     "blender": (4, 2, 1),
     "location": "3D Viewport > Sidebar > VG Rules",
     "description": "Edit object cleanup rules and assign all mesh vertices full group weights",
@@ -266,8 +266,15 @@ def log_line(settings, kind, message):
 class VGR_OT_add_rule(Operator):
     bl_idname = "vgr.add_rule"
     bl_label = "Add Object Rule"
+    bl_description = "Create rules for mesh objects"
     bl_options = {'REGISTER', 'UNDO'}
     selected: BoolProperty(default=False)
+
+    @classmethod
+    def description(cls, context, properties):
+        if properties.selected:
+            return "Add a rule for each selected mesh that does not already have one"
+        return "Create an empty rule so you can choose its mesh in the Object field"
 
     def execute(self, context):
         settings = context.scene.vgr_settings
@@ -293,9 +300,30 @@ class VGR_OT_add_rule(Operator):
 class VGR_OT_edit_list(Operator):
     bl_idname = "vgr.edit_list"
     bl_label = "Edit Rules"
+    bl_description = "Add, remove, or reorder entries in a rule list"
     bl_options = {'REGISTER', 'UNDO'}
     list_name: EnumProperty(items=(('RULE', "Object", ""), ('KEEP', "Keep Rule", ""), ('DELETE', "Delete Rule", ""), ('ASSIGNMENT', "Assignment", "")))
     action: EnumProperty(items=(('ADD', "Add", ""), ('REMOVE', "Remove", ""), ('UP', "Up", ""), ('DOWN', "Down", "")))
+
+    @classmethod
+    def description(cls, context, properties):
+        if properties.action == 'ADD':
+            return {
+                'RULE': "Add an empty object rule",
+                'KEEP': "Add a Keep pattern to protect matching vertex groups from deletion",
+                'DELETE': "Add a Delete pattern to match vertex groups for removal when you apply the rule",
+                'ASSIGNMENT': "Add an assignment that sets every vertex in a group to weight 1.0 when you apply the rule",
+            }[properties.list_name]
+        entry = {
+            'RULE': "object rule",
+            'KEEP': "Keep pattern",
+            'DELETE': "Delete pattern",
+            'ASSIGNMENT': "assignment",
+        }[properties.list_name]
+        if properties.action == 'REMOVE':
+            return f"Remove the selected {entry} from the list"
+        direction = "up" if properties.action == 'UP' else "down"
+        return f"Move the selected {entry} {direction} one row"
 
     def execute(self, context):
         settings = context.scene.vgr_settings
@@ -508,6 +536,11 @@ class VGR_OT_preview(Operator):
     bl_description = "Show deletions and assignments without modifying vertex groups"
     scope: EnumProperty(items=(('ACTIVE', "Active Rule", ""), ('ALL', "All Enabled Rules", "")))
 
+    @classmethod
+    def description(cls, context, properties):
+        scope = "all enabled rules" if properties.scope == 'ALL' else "the selected rule"
+        return f"Show planned group deletions and weight assignments for {scope}"
+
     def execute(self, context):
         return run_rules(self, context, self.scope, False)
 
@@ -520,6 +553,11 @@ class VGR_OT_apply(Operator):
     scope: EnumProperty(items=(('ACTIVE', "Active Rule", ""), ('ALL', "All Enabled Rules", "")))
     allow_shared_data: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'},
                                    description="Explicitly allow changes affecting shared objects or multiple scenes")
+
+    @classmethod
+    def description(cls, context, properties):
+        scope = "all enabled rules" if properties.scope == 'ALL' else "the selected rule"
+        return f"Run {scope} to delete matching groups and assign full weights. Supports Undo"
 
     def invoke(self, context, event):
         # Each click needs a fresh decision; a previous confirmation is not reused.
@@ -580,6 +618,7 @@ class VGR_OT_import(Operator, ImportHelper):
 class VGR_OT_export(Operator, ExportHelper):
     bl_idname = "vgr.export_rules"
     bl_label = "Export VG Rules"
+    bl_description = "Save this scene's rules to a JSON preset"
     filename_ext = ".json"
     filter_glob: StringProperty(default="*.json", options={'HIDDEN'})
 
