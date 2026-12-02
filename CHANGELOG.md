@@ -2,6 +2,20 @@
 
 ## 0.1.5 (2026-12-02, development build)
 
+### Shared-mesh confirmation fix
+
+- Show the shared-mesh confirmation text only while Apply is waiting for a
+  response. Blender's Adjust Last Operation panel no longer repeats it.
+
+On Windows x64, all 25 packaging and release-gate tests and all eleven headless
+stages passed with Blender 4.2.23. A focused GUI check in that version covered
+ordinary Apply, shared-mesh Cancel and Continue, and Adjust Last Operation.
+The archive evidence below predates this fix. A new submission candidate needs
+all eleven hosted combinations and the required Windows GUI checks against its
+final archive hash.
+
+### Initial 0.1.5 candidate
+
 - Set both installer versions to 0.1.5. Blender Extensions lists 0.1.4 as approved.
 - Update repository and support links to `blankglyph/vg-rules` in the manifest,
   quick start, guides and submission materials. Generate Actions run links from

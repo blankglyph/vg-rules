@@ -153,6 +153,19 @@ with bpy.context.temp_override(scene=other):
 assert outside.vertex_groups.get("Local Weight") is not None
 print("PASS: import, fallback, picker, Preview/Apply and context override resolve only in their scene; outside pointers and relinked identities survive")
 
+apply_operator = addon.VGR_OT_apply
+dialog = MagicMock(return_value={'RUNNING_MODAL'})
+apply_context = SimpleNamespace(scene=scene, window_manager=SimpleNamespace(invoke_props_dialog=dialog))
+operator = SimpleNamespace(scope='ALL', layout=MagicMock(), report=MagicMock())
+operator.execute = lambda context: apply_operator.execute(operator, context)
+ordinary = mesh("Ordinary Apply", scene)
+addon.load_rules(scene, {ordinary.name: values})
+assert apply_operator.invoke(operator, apply_context, None) == {'FINISHED'}
+assert ordinary.vertex_groups.get("Cleanup") is None
+dialog.assert_not_called()
+apply_operator.draw(operator, apply_context)
+assert not operator.layout.mock_calls
+
 single = mesh("Single Object Two Scenes", scene)
 other.collection.objects.link(single)
 assert len([obj for obj in bpy.data.objects if obj.type == 'MESH' and obj.data == single.data]) == 1
@@ -162,9 +175,21 @@ assert bpy.ops.vgr.preview(scope='ALL') == {'FINISHED'} and snapshot(single) == 
 warnings = [line.message for line in settings.log if line.kind == 'WARNING']
 assert len(warnings) == 1 and all(name in warnings[0] for name in (single.name, scene.name, other.name))
 assert bpy.ops.vgr.apply(scope='ALL') == {'CANCELLED'} and snapshot(single) == before
-assert bpy.ops.vgr.apply(scope='ALL', allow_shared_data=True) == {'FINISHED'}
+assert apply_operator.invoke(operator, apply_context, None) == {'RUNNING_MODAL'}
+apply_operator.draw(operator, apply_context)
+assert any(call.kwargs.get('icon') == 'ERROR' for call in operator.layout.label.call_args_list)
+assert operator.layout.box.return_value.label.called and snapshot(single) == before
+operator.layout.reset_mock()
+apply_operator.cancel(operator, apply_context)
+apply_operator.draw(operator, apply_context)
+assert not operator.layout.mock_calls and snapshot(single) == before
+assert apply_operator.invoke(operator, apply_context, None) == {'RUNNING_MODAL'}
+assert operator.execute(apply_context) == {'FINISHED'}
+apply_operator.draw(operator, apply_context)
+assert not operator.layout.mock_calls
 assert single.vertex_groups.get("Local Weight") is not None
 assert other.objects.get(single.name) == single
+print("PASS: Apply draws the shared warning only while confirmation is pending")
 # A separate mesh user includes all of its scenes and unlinked users in the warning.
 sibling = single.copy()
 sibling.name = "Outside Shared User"

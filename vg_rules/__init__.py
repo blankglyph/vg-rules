@@ -577,9 +577,12 @@ class VGR_OT_apply(Operator):
                                                          title="Shared Mesh Data", confirm_text="Continue")
 
     def draw(self, context):
+        groups = getattr(self, "_shared_groups", ())
+        if not groups:
+            return
         layout = self.layout
         layout.label(text="These changes affect shared objects or multiple scenes.", icon='ERROR')
-        for group in getattr(self, "_shared_groups", []):
+        for group in groups:
             box = layout.box()
             for text in (f'Rule targets: {object_names(group["targets"].values())}',
                          f'Objects sharing this mesh: {object_names(group["objects"])}',
@@ -591,10 +594,13 @@ class VGR_OT_apply(Operator):
         layout.label(text="Continue to apply, or Cancel to leave them unchanged.")
 
     def cancel(self, context):
+        self._shared_groups = ()
         self.allow_shared_data = False
         context.scene.vgr_settings.status = "No rules ran: shared mesh data application cancelled."
 
     def execute(self, context):
+        # Blender can call draw again in Adjust Last Operation after Apply.
+        self._shared_groups = ()
         return run_rules(self, context, self.scope, True, self.allow_shared_data)
 
 
