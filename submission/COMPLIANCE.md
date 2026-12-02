@@ -1,19 +1,12 @@
 # VG Rules compliance report
 
-This report covers the November 19 **0.1.4** candidate at the hashes below.
-Development build **0.1.5** requires fresh release-gate evidence.
+Version: **0.1.5**. Submission-ready: **YES**.
+Generated UTC: 2026-12-02T16:24:16.947366+00:00
 
-Version: **0.1.4**. Submission-ready: **YES**.
-Generated UTC: 2026-11-20T03:21:05.783155+00:00
+Extension SHA-256: `fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4`
+Gumroad SHA-256: `044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600`
 
-Extension SHA-256: `6f80769a0cb9ddd31304034f5befc7be89b68041ec7707cee8dd1669b402f481`
-Gumroad SHA-256: `ef4eb88f5538c611992bbd4bf878c2041016ce6aee5dae2b6e41f8071a44e871`
-
-[Hosted verification run](https://github.com/blankglyph/vg-rules/actions/runs/44666038856)
-
-The build and all eleven platform jobs passed. The hosted release gate ran
-before the GUI evidence and product captures were refreshed. This report
-records the local gate run with the updated evidence.
+[Hosted verification run](https://github.com/blankglyph/vg-rules/actions/runs/46825106705)
 
 | Platform | Blender | Actual result |
 | --- | --- | --- |

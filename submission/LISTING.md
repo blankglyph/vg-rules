@@ -22,6 +22,7 @@ Preview lists the intended changes before Apply.
   literal `OBJECT_RULES` dictionaries from Python files. Import replaces the list.
 - Select Keep/Delete patterns or assignments by clicking their text; double-click
   to edit. Move and Remove act on the selected entry.
+- Hover over the rule buttons for descriptions of their actions and scope.
 - Targets resolved within the executing scene. Saved outside-scene pointers are
   retained and their rules skipped with a warning.
 - Confirmation for shared mesh users and objects linked into multiple scenes.
@@ -54,8 +55,8 @@ or migrating. **Fully quit and restart Blender after replacing an installation.*
 [Troubleshooting](https://github.com/blankglyph/vg-rules/blob/main/docs/troubleshooting.md) ·
 [Support: GitHub Issues](https://github.com/blankglyph/vg-rules/issues)
 
-Version 0.1.5 is in development. The [verification guide](https://github.com/blankglyph/vg-rules/blob/main/docs/verification.md)
-records the checks for each build.
+Version 0.1.5 passed the hosted and Windows GUI checks documented in the
+[verification guide](https://github.com/blankglyph/vg-rules/blob/main/docs/verification.md).
 Blender 5.2.0 has no official macOS Intel build and is unsupported there.
 The runtime needs only file permission for presets;
 it has no external dependencies, network calls, registration requirement or custom updater.

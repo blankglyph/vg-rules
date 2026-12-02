@@ -1,14 +1,22 @@
 {
-  "generated_utc": "2026-11-20T03:21:05.240188+00:00",
-  "extension_version": "0.1.4",
-  "method": "Native Blender warning visually reviewed in editor screenshots. Cancel and Continue received Blender mouse events. Undo and rule-row edits used native keyboard and mouse input. All profiles and scenes were disposable.",
+  "generated_utc": "2026-12-02T06:52:42.666329+00:00",
+  "extension_version": "0.1.5",
+  "workflow_run": "https://github.com/blankglyph/vg-rules/actions/runs/46825106705",
+  "method": "Warning and confirmation dialogs were visually reviewed. Cancel and Continue used Blender mouse events. Undo and edits used native Windows input in offline disposable profiles.",
+  "tooltip_hover": {
+    "status": "PASS",
+    "blender": "4.2.23",
+    "archive_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
+    "control": "Keep Rules add button",
+    "text": "Add a Keep pattern to protect matching vertex groups from deletion"
+  },
   "results": [
     {
       "status": "PASS",
       "blender": "4.2.1",
       "platform": "windows-x64",
-      "archive_sha256": "6f80769a0cb9ddd31304034f5befc7be89b68041ec7707cee8dd1669b402f481",
-      "legacy_sha256": "ef4eb88f5538c611992bbd4bf878c2041016ce6aee5dae2b6e41f8071a44e871",
+      "archive_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
+      "legacy_sha256": "044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600",
       "checks": [
         {
           "name": "legacy_saved_blend_migration",
@@ -82,7 +90,7 @@
         },
         "undo": {
           "file": "submission/verification-images/4.2.1/undo.png",
-          "sha256": "f0ee01a66c1b269b58e4893bdfb8700d871ff88d84bdf3a951543107daba3a4b",
+          "sha256": "d06e68d52ea2cdf82a737389d2d8291f41ef1fc5cda3b24d17a4f5896027624b",
           "area": [
             0,
             18,
@@ -97,8 +105,8 @@
       "status": "PASS",
       "blender": "4.2.23",
       "platform": "windows-x64",
-      "archive_sha256": "6f80769a0cb9ddd31304034f5befc7be89b68041ec7707cee8dd1669b402f481",
-      "legacy_sha256": "ef4eb88f5538c611992bbd4bf878c2041016ce6aee5dae2b6e41f8071a44e871",
+      "archive_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
+      "legacy_sha256": "044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600",
       "checks": [
         {
           "name": "legacy_saved_blend_migration",
@@ -270,7 +278,7 @@
         },
         "delete_prefix_default": {
           "file": "submission/verification-images/4.2.23/delete_prefix_default.png",
-          "sha256": "df4cd233fcd3d22ba686fe39c62d817e1000dedc817dd04c9db080ccfcb8e837",
+          "sha256": "dbf4b09e21d6dd4088fae9e5ce416331aaef53b660802027a692be5cce0af99a",
           "area": [
             0,
             18,
@@ -285,8 +293,8 @@
       "status": "PASS",
       "blender": "5.2.0",
       "platform": "windows-x64",
-      "archive_sha256": "6f80769a0cb9ddd31304034f5befc7be89b68041ec7707cee8dd1669b402f481",
-      "legacy_sha256": "ef4eb88f5538c611992bbd4bf878c2041016ce6aee5dae2b6e41f8071a44e871",
+      "archive_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
+      "legacy_sha256": "044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600",
       "checks": [
         {
           "name": "legacy_saved_blend_migration",

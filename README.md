@@ -10,14 +10,14 @@ This is the canonical development repository for VG Rules.
 
 Development build **0.1.5** requires Blender **4.2.1 or later**. It includes the
 standalone regex worker, list-row selection fixes and Delete Prefix as the first
-and default Delete match type. Version 0.1.5 uses the updated GitHub links and
-needs fresh release verification before submission. The November 19 results
-cover the 0.1.4 candidate. See the [compliance report](submission/COMPLIANCE.md)
-and [changelog](CHANGELOG.md).
+and default Delete match type. Version 0.1.5 adds contextual button tooltips
+and updates the GitHub links. All eleven hosted checks and the three Windows
+GUI runs passed against the submission-ready ZIP. See the
+[compliance report](submission/COMPLIANCE.md) and [changelog](CHANGELOG.md).
 
+Blender Extensions lists [0.1.4 as approved](https://extensions.blender.org/add-ons/vg-rules/versions/).
 The [Blender 5.3 verification report](docs/blender-5.3.md) records additional
-Windows x64 checks of the earlier 0.1.4 rebuild. The published release remains
-0.1.2, with [archived submission evidence](submission/history/0.1.2/COMPLIANCE.md).
+Windows x64 checks for both versions.
 Blender 5.2.0 on macOS Intel remains unsupported because no official Intel build exists.
 
 Public guides: [Installation](docs/installation.md), [Usage](docs/usage.md),
@@ -155,4 +155,4 @@ Python source, the copyright notice and complete GPL text are included in both
 installers. See [LICENSE](LICENSE) and [NOTICE](vg_rules/NOTICE.txt).
 
 The [submission materials](submission/README.md) include the listing, the cube
-thumbnail and Preview/Apply captures taken from the November 19 extension.
+thumbnail and Preview/Apply captures taken from the verified 0.1.5 extension.

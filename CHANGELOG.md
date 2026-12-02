@@ -19,8 +19,29 @@ switching, update, restart and uninstall.
 - Local extension SHA-256 is `ba848f4d853a97d7369b60fcbb9236f5a18ee429e90cfe557799ce8a9c6e1167`.
 - Local classic add-on SHA-256 is `3b533f5867c6047c2cba064814906244191ff249c39c823a54606f77fbdef51b`.
 
-Submission requires fresh hosted results, Windows GUI results and product
-captures for the 0.1.5 archive hashes.
+[GitHub Actions built both 0.1.5 candidates](https://github.com/blankglyph/vg-rules/actions/runs/46825106705)
+from `cc8d925`. All eleven supported platform/version combinations passed
+against the hashes below. Both ZIPs match the source, and Blender 4.2.23
+validated the downloaded extension. The final checks used these hosted ZIPs
+in `dist/`. The earlier local ZIPs are under
+`dist/history/0.1.5/2026-12-02-before-hosted-46825106705/`.
+
+- Hosted extension SHA-256 is `fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4`.
+- Hosted classic add-on SHA-256 is `044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600`.
+
+The hosted release gate evaluated the previous 0.1.4 GUI records and product
+captures. Follow-up Windows GUI runs passed on Blender 4.2.1, 4.2.23 and portable
+5.2.0 against the hosted 0.1.5 ZIP. All three checked the shared-data warning,
+Cancel, Continue, native Ctrl-Z and saved rule transfer. Blender 4.2.23 also
+passed the seven row-editing checks and displayed the new Keep add-button
+tooltip. Fresh Preview and Apply captures use the same extension ZIP and
+the existing cube thumbnail.
+
+On Windows with Blender 5.3.0, all eleven supplemental headless stages passed.
+An upgrade from the approved 0.1.4 extension preserved saved rules after a
+full restart and passed Preview and Apply checks. The final release gate
+passed with zero blockers using the refreshed evidence. Blender Extensions
+lists 0.1.4 as approved. [0.1.5 compliance report](submission/COMPLIANCE.md)
 
 ## 0.1.4 (2026-10-29, development build)
 
@@ -37,8 +58,8 @@ Resubmission candidate (2026-11-19):
   covering text selection, editing, edit cancellation, Move/Remove and Delete
   Prefix default/menu order.
 - Refresh Preview and Apply from the final installed extension in the synthetic
-  Demo Shell scene on Blender 4.2.23. Reuse the existing cube thumbnail. The
-  [compliance report](submission/COMPLIANCE.md) records the passing local gate.
+  Demo Shell scene on Blender 4.2.23. Reuse the existing cube thumbnail.
+  [0.1.4 compliance report](https://github.com/blankglyph/vg-rules/blob/875530d765a71b694ec3a39a47b816fec3c1bfc9/submission/COMPLIANCE.md)
 
 - Extension SHA-256: `6f80769a0cb9ddd31304034f5befc7be89b68041ec7707cee8dd1669b402f481`
 - Classic add-on SHA-256: `ef4eb88f5538c611992bbd4bf878c2041016ce6aee5dae2b6e41f8071a44e871`
@@ -47,10 +68,9 @@ Verification limits: native GUI checks ran on Windows x64. Blender 5.2.0 on
 Intel macOS is unsupported. Blender 5.3.0 coverage below applies to the earlier
 archive hashes. The first sandboxed Blender 4.2.1 GUI launch crashed before the
 dialog. An out-of-sandbox retry with a disposable profile passed all seven
-checks. Portable records and screenshots are in `submission/`; detailed logs
-are in `tests/.artifacts/resubmission-0.1.4/`. The earlier 0.1.4 ZIPs are retained
-under `dist/history/0.1.4/2026-11-19-before-resubmission/`. The published release
-remains 0.1.2.
+checks. Detailed logs are in `tests/.artifacts/resubmission-0.1.4/`.
+The earlier 0.1.4 ZIPs are under `dist/history/0.1.4/2026-11-19-before-resubmission/`.
+[0.1.4 submission evidence](https://github.com/blankglyph/vg-rules/tree/875530d765a71b694ec3a39a47b816fec3c1bfc9/submission)
 
 The hosted release-gate job ran before the Windows GUI evidence and product
 captures were refreshed. The local gate passed after those records were
@@ -92,9 +112,7 @@ passed twice. These harness attempts are preserved with the successful results.
 Verification limits: Windows x64 Blender 5.3.0 only; no Linux/macOS 5.3 claim.
 The hosted matrix and release policy remain unchanged. All eleven required
 hosted combinations, three pinned Windows GUI runs and refreshed final-ZIP
-submission captures still require current-hash evidence. Submission readiness
-remains blocked and the published release remains 0.1.2. Historical installers
-and submission materials remain preserved.
+submission captures still required evidence for those hashes.
 
 Delete rule default update (2026-11-15):
 
@@ -125,8 +143,6 @@ Verification limits: these are Windows headless checks on Blender 4.2.23.
 The full installed-extension/runtime/restart suites were not rerun for this
 update. All eleven supported hosted combinations, local Windows GUI checks and
 final-ZIP captures must match these rebuilt hashes before submission readiness.
-The published release remains 0.1.2; earlier archive evidence does not certify
-this development build.
 
 Local installer rebuild (2026-11-15):
 
@@ -158,8 +174,6 @@ Portable build results and logs are stored separately under the ignored
 Verification limits: this is a development rebuild. All eleven supported hosted
 platform/version combinations, local Windows GUI checks and refreshed final-ZIP
 Preview/Apply captures must match these hashes before submission readiness.
-Earlier evidence is not assumed to certify them. The published release remains
-0.1.2; submission readiness remains blocked pending final-archive evidence.
 
 Documentation refresh (2026-11-05):
 
@@ -240,7 +254,7 @@ Original 0.1.4 package (2026-10-29):
   deadline and failure handling. Keep the eleven-pair hosted test matrix on
   Blender 4.2.1, 4.2.23 and 5.2.0, excluding unsupported macOS Intel on 5.2.0.
 - Preserve the 0.1.0, 0.1.1, 0.1.2 and original 0.1.3 installers and historical
-  submission evidence. The published release remains 0.1.2.
+  submission evidence.
 
 Build verification (2026-10-29): all 23 packaging/release-gate unit tests passed,
 including real validator rejection. Both installers were built with matching
@@ -259,8 +273,7 @@ Verification limits: local checks above are Windows headless only. Blender 4.2.1
 passed the earlier 0.1.3 candidate, not these final 0.1.4 hashes. The release gate
 correctly reports that 0.1.4 is not submission-ready: all eleven hosted
 platform/version combinations, local Windows GUI checks and final-archive
-Preview/Apply captures remain required. Earlier 0.1.3 evidence is historical and
-does not certify these installers. The published release remains 0.1.2.
+Preview/Apply captures remained required for those hashes.
 
 ## 0.1.3 (2026-10-12, development build)
 
@@ -287,11 +300,10 @@ Verification limits: these are local Windows headless checks. All archive result
 below apply only to the previously verified hashes. Revised installers remain
 blocked pending all eleven required hosted platform/version combinations, local
 Windows GUI checks and refreshed submission captures against the final archive
-hashes. Preserve previous release artifacts and evidence; the published release
-remains 0.1.2.
+hashes. Preserve previous release artifacts and evidence.
 
 - Bump add-on and manifest metadata together to 0.1.3. Build separate 0.1.3
-  installers for testing; preserve the published 0.1.2 packages and prior artifacts.
+  installers for testing and preserve the 0.1.2 packages and prior artifacts.
 
 - Simplify registration and unregistration to direct class and Scene-property
   operations. Remove duplicate-installation checks, ownership tracking and
@@ -310,13 +322,13 @@ remains 0.1.2.
 Implementation verification before the version bump: 22 packaging/release-gate
 tests, all eleven hosted platform/version combinations and Windows native GUI
 checks on Blender 4.2.0, 4.2.23 and 5.2.0 passed. Checks include Cancel/Continue,
-Ctrl-Z Undo, fresh and unfinished saved rules, disable/re-enable, real published
-0.1.2 replacement with full restart, read-only/offline operation and 0.1.0 saved
+Ctrl-Z Undo, fresh and unfinished saved rules, disable/re-enable, replacing the
+0.1.2 installer with a full restart, read-only/offline operation and 0.1.0 saved
 files. These results apply to the earlier candidate ZIP, not the new 0.1.3 hashes.
 
 0.1.3 archive verification: all 22 packaging/release-gate tests passed, including
 real validator rejection. The extension passed Blender's official validator on
-4.2.23. Actual published 0.1.2-to-0.1.3 install/replacement and full-restart checks
+4.2.23. The 0.1.2-to-0.1.3 install/replacement and full-restart checks
 passed on Windows with Blender 4.2.0, 4.2.23 and 5.2.0, including saved rules,
 Preview/Apply and disable/re-enable. The classic add-on installed and passed
 Preview/Apply and disable cleanup on Blender 4.2.23. Both ZIPs have matching 0.1.3
@@ -329,17 +341,15 @@ visually reviewed shared-data warnings, actual Cancel/Continue, Ctrl-Z Undo and
 saved .blend/JSON transfer between installers. Fresh synthetic Preview/Apply
 captures passed on Blender 4.2.23 with installed-byte parity and verified weights;
 the existing cube thumbnail is unchanged. The release gate reports zero blockers.
-See the hash-bound [compliance report](submission/COMPLIANCE.md) and portable
-hosted/GUI records. Historical 0.1.2 submission evidence is preserved under
+See the [0.1.3 compliance report](https://github.com/blankglyph/vg-rules/blob/4a939c0da7535534a5a2971ae1e147135a6e590d/submission/COMPLIANCE.md).
+Historical 0.1.2 submission evidence is preserved under
 `submission/history/0.1.2/`; all historical installers remain preserved.
 
 Verification limits: GUI behavior is verified on Windows only. Hosted update
 checks use a synthetic previous-version package followed by a fresh-process
 restart; offline checks are application-level, not an OS network trace. Blender
 5.2.0 on macOS Intel remains unsupported; both pinned 4.2 versions passed there.
-0.1.3 is submission-ready for preparation purposes, but remains an unpublished
-development build. The published release remains 0.1.2; platform upload and
-moderation are separate subsequent steps.
+The 0.1.3 archive passed its preparation checks.
 
 ## 0.1.2 (2026-10-08)
 
@@ -370,7 +380,8 @@ and macOS Apple Silicon on all three pinned versions, plus macOS Intel on both
 Local Windows GUI checks passed on all three versions: warning layout, actual
 Cancel/Continue, Ctrl-Z Undo, and saved legacy .blend/JSON migration. Product
 captures and GUI evidence use the final archive. See the hash-bound
-[compliance report](submission/COMPLIANCE.md) for actual results and scope.
+[0.1.2 compliance report](submission/history/0.1.2/COMPLIANCE.md) for actual
+results and scope.
 
 ## 0.1.1 (2026-10-08)
 

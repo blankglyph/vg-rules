@@ -1,13 +1,9 @@
 # VG Rules submission materials
 
-The listing and quick start cover **0.1.5**, an unpublished development build.
-The published release is **0.1.2**. Submit 0.1.5 after hosted verification,
-Windows GUI checks and product captures cover the final archive hashes.
-
-The November 19 **0.1.4** candidate requires Blender **4.2.1 or later**.
-Both ZIPs came from the [hosted verification run](https://github.com/blankglyph/vg-rules/actions/runs/44666038856).
-All eleven hosted checks, three Windows GUI runs and the local release gate
-passed for those exact installer hashes. See the [compliance report](COMPLIANCE.md).
+Version **0.1.5** passed the release gate for the exact installers built by
+GitHub Actions. It requires Blender **4.2.1 or later**. Blender Extensions lists
+**0.1.4** as approved. [Compliance report](COMPLIANCE.md) ·
+[Blender version history](https://extensions.blender.org/add-ons/vg-rules/versions/)
 
 The listing and bundled quick start link to the guides on the canonical `main`
 branch.
@@ -16,21 +12,21 @@ branch.
 | --- | --- |
 | [LISTING.md](LISTING.md) | Public description, included features, limitations, installation and support links |
 | [images/thumbnail.png](images/thumbnail.png) | Existing cube icon, reused unchanged; 1920 × 1920 PNG |
-| [images/preview.png](images/preview.png) | Preview Rule from the installed November 19 extension |
+| [images/preview.png](images/preview.png) | Preview Rule from the installed 0.1.5 extension |
 | [images/apply.png](images/apply.png) | Apply Rule from the same installed extension |
-| [capture.json](capture.json) | 0.1.4 extension hash, synthetic scene results and screenshot hashes |
-| [COMPLIANCE.md](COMPLIANCE.md) | Passing platform and GUI report for the November 19 installer hashes |
-| [compliance.json](compliance.json) | Machine-readable 0.1.4 release-gate result |
-| [verification-results.json](verification-results.json) | Eleven hosted 0.1.4 stage records |
-| [gui-results.json](gui-results.json) | Three 0.1.4 Windows GUI records with checkpoint screenshot hashes |
+| [capture.json](capture.json) | 0.1.5 extension hash, synthetic scene results and screenshot hashes |
+| [COMPLIANCE.md](COMPLIANCE.md) | Passing platform and GUI report for both 0.1.5 installer hashes |
+| [compliance.json](compliance.json) | Machine-readable 0.1.5 release-gate result |
+| [verification-results.json](verification-results.json) | Eleven hosted 0.1.5 stage records |
+| [gui-results.json](gui-results.json) | Three 0.1.5 Windows GUI records with checkpoint screenshot hashes |
 | [QUICK_START.txt](QUICK_START.txt) | Rendered 0.1.5 quick start |
 
-Read the compliance report before submitting. All eleven supported hosted
-platform/version pairs and the local GUI checks must pass against the final ZIP.
-Blender 5.2.0 on Intel macOS is unsupported; both pinned 4.2 versions cover Intel.
-Upload and moderation follow preparation and verification.
-Historical 0.1.2 reports, results, listing materials and screenshots are preserved
-under [history/0.1.2](history/0.1.2/ARCHIVE.md); they certify that older release only.
+Upload the verified `dist/blender_extensions/vg_rules-0.1.5.zip` as a new
+version of the existing VG Rules listing. The [compliance report](COMPLIANCE.md)
+records the required SHA-256.
+
+See the [0.1.4 submission snapshot](https://github.com/blankglyph/vg-rules/tree/875530d765a71b694ec3a39a47b816fec3c1bfc9/submission)
+and [0.1.2 archive](history/0.1.2/ARCHIVE.md) for earlier results and screenshots.
 
 ## Screenshot captions
 
@@ -50,10 +46,10 @@ is used. Images show only functionality included in the packaged extension.
 
 ## Reproduce
 
-Build the final extension first, then run with Python 3.11 or newer:
+Place the candidate extension ZIP in `dist/blender_extensions/`, then run
+with Python 3.11 or newer:
 
 ```sh
-python build_extension.py --blender /path/to/blender
 python submission/capture.py --blender /path/to/blender
 ```
 

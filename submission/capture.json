@@ -1,9 +1,9 @@
 {
   "status": "PASS",
   "blender": "4.2.23 LTS",
-  "extension_version": "0.1.4",
-  "zip": "dist/blender_extensions/vg_rules-0.1.4.zip",
-  "zip_sha256": "6f80769a0cb9ddd31304034f5befc7be89b68041ec7707cee8dd1669b402f481",
+  "extension_version": "0.1.5",
+  "zip": "dist/blender_extensions/vg_rules-0.1.5.zip",
+  "zip_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
   "scene": "VG Rules Synthetic Demo",
   "images": {
     "preview": {

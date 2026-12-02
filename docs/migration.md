@@ -37,7 +37,7 @@ See [CHANGELOG](../CHANGELOG.md) for release history.
 
 ## Sidebar fix in 0.1.2
 
-The published 0.1.2 fixes an empty panel caused by scene-property writes during
+Version 0.1.2 fixed an empty panel caused by scene-property writes during
 drawing in 0.1.1 by deferring initialization to a timer.
 Use the restart procedure above when replacing 0.1.1.
 

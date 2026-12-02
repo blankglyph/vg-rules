@@ -1,19 +1,16 @@
 # Verification and release gate
 
-Development build **0.1.5** needs fresh hosted and Windows GUI results and
-product captures before submission. The [changelog](../CHANGELOG.md) records
-the checks run for 0.1.5.
+Development build **0.1.5** passed the [release gate](../submission/COMPLIANCE.md)
+using the exact installers built by GitHub Actions. Blender Extensions lists
+[0.1.4 as approved](https://extensions.blender.org/add-ons/vg-rules/versions/).
 
-The [November 19 0.1.4 candidate](../submission/COMPLIANCE.md) passed the local
-release gate using the archive bytes built by GitHub Actions.
-
-| Check | Recorded 0.1.4 result | Scope |
+| Check | Recorded 0.1.5 result | Scope |
 | --- | --- | --- |
 | Packaging and gate tests | 25 passed with Blender 4.2.23 | Includes official validator rejection and archive/source checks |
 | Hosted integration, runtime and restart suites | All eleven supported platform/version pairs passed | Both final ZIPs, including installed read-only and offline operation |
-| Windows x64 GUI | Passed on Blender 4.2.1, 4.2.23 and 5.2.0 | Cancel, Continue, native Ctrl-Z and saved-rule transfer on all three. 4.2.23 also covered rule-row editing, Move/Remove and Delete Prefix. |
+| Windows x64 GUI | Passed on Blender 4.2.1, 4.2.23 and portable 5.2.0 | Cancel, Continue, native Ctrl-Z and saved-rule transfer on all three. 4.2.23 also covered the Keep tooltip, rule-row editing, Move/Remove and Delete Prefix. |
 | Preview and Apply | Captured from the installed final extension on Blender 4.2.23 | Synthetic scene, unchanged cube thumbnail and hash-bound [capture evidence](../submission/capture.json) |
-| Local Blender 5.3.0 coverage | Headless and GUI checks passed on Windows x64 | Earlier 0.1.4 hashes in the [5.3 report](blender-5.3.md) |
+| Local Blender 5.3.0 coverage | Headless and real upgrade checks passed on Windows x64 | Upgraded from approved 0.1.4 and reopened saved rules after a full restart. See the [5.3 report](blender-5.3.md). |
 
 GitHub Actions tests the same candidate ZIP on Windows x64, Linux x64, macOS
 Intel and macOS Apple Silicon using pinned official Blender 4.2.1, 4.2.23 and
@@ -21,11 +18,10 @@ Intel and macOS Apple Silicon using pinned official Blender 4.2.1, 4.2.23 and
 Blender 5.2.0 has no official Intel build and is unsupported there. This is an
 explicitly accepted exception, giving eleven required platform/version pairs.
 
-Blender **5.3.0** is additional local Windows coverage. It is accepted by
-`tests/run_blender.py --expect-version 5.3.0`, but has not been added to the
-hosted downloader, matrix or release gate. No Linux/macOS 5.3 pass is implied.
-See the [local report](blender-5.3.md) for the installed build identity and exact
-hashes tested with 5.3.0. The minimum remains 4.2.1 and the published version remains 0.1.2.
+Blender **5.3.0** is additional local Windows coverage. Reproduce the headless
+checks with `tests/run_blender.py --expect-version 5.3.0`. The
+[local report](blender-5.3.md) records the installed build identity and tested
+archive hashes.
 
 The workflow builds once, then every job downloads those exact installers.
 It runs Blender's official extension validator, the full source regression and
@@ -113,7 +109,7 @@ and final-archive product captures. Missing, failed or stale evidence blocks rel
 Include the pattern/assignment text-selection and editing checks in final GUI
 verification so the combined package is checked for the row-selection fix too.
 The [compliance report](../submission/COMPLIANCE.md) and
-[hosted results](../submission/verification-results.json) record the November 19
+[hosted results](../submission/verification-results.json) record the 0.1.5
 installer hashes.
 Workflow artifacts retain detailed diagnostics and the tested ZIPs for 30 days.
 

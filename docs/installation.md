@@ -2,12 +2,13 @@
 
 Requires Blender **4.2.1 or later**. The **0.1.5** development build includes the
 standalone worker, list-row selection fixes and Delete Prefix as the first and
-default Delete match type. The published release is 0.1.2. See the
-[verification guide](verification.md) for the status of the development build.
+default Delete match type. Blender Extensions lists
+[0.1.4 as approved](https://extensions.blender.org/add-ons/vg-rules/versions/).
+See the [verification guide](verification.md) for the checks on 0.1.5.
 Blender 5.2.0 has no official macOS Intel build and is unsupported there.
 
-The [5.3 report](blender-5.3.md) covers the earlier 0.1.4 build tested on Windows
-x64. Previous ZIPs are preserved under `dist/history/0.1.4/`.
+The [5.3 report](blender-5.3.md) covers Windows x64 checks on 0.1.5 and an earlier
+0.1.4 build.
 
 ## Extension package
 

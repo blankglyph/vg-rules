@@ -1,5 +1,16 @@
 # Blender 5.3 local verification
 
+## VG Rules 0.1.5
+
+The exact hosted 0.1.5 ZIPs passed all eleven headless stages on Windows x64
+with Blender 5.3.0, build `02f0899d78e3`. An upgrade from the approved 0.1.4
+ZIP preserved saved rules after a full restart. The new tooltip was registered,
+Preview preserved the groups, and Apply performed the expected deletion and
+full-weight assignment. See the [compliance report](../submission/COMPLIANCE.md)
+for the hosted 0.1.5 archive hashes and the required GUI versions.
+
+## VG Rules 0.1.4
+
 The rebuilt **VG Rules 0.1.4** archives passed the checks below on **Windows
 x64 with the installed Blender 5.3.0** on **2026-11-16**. This report covers the
 earlier 0.1.4 installer hashes listed below.
@@ -17,7 +28,7 @@ Testing used the 2026-11-15 Delete Prefix rebuilds:
 The tested installers are preserved under
 `dist/history/0.1.4/2026-11-19-before-resubmission/`.
 
-## Results
+### Results
 
 | Check | Result and scope |
 | --- | --- |
@@ -37,7 +48,7 @@ The headless runner recorded **11 passing stages**. The final GUI run recorded
 shared mesh users, every vertex-group weight, group locks and Mirror settings.
 Long object and scene names in the shared-data warning were visually reviewed.
 
-## Evidence and reproduction
+### Evidence and reproduction
 
 Portable results, logs and screenshots are stored separately from installers in
 the ignored `tests/.artifacts/blender-5.3-2026-11-16/` directory:
@@ -60,7 +71,7 @@ not assign a pass until the resulting Blender properties satisfy each assertion.
 Every generated scene, saved preset, installation and profile is disposable.
 The tests do not open personal projects or alter the normal Blender profile.
 
-## Harness findings and limits
+### Harness findings and limits
 
 The initial sandboxed installed-extension check could not enforce its write-denial
 probe. Complete reruns outside the sandbox passed with real read-only ACLs on

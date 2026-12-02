@@ -1,6 +1,6 @@
 # Release policy
 
-The development build is **0.1.5**; the published release remains **0.1.2**.
+The development build is **0.1.5**. Blender Extensions lists **0.1.4** as approved.
 The minimum supported Blender version is **4.2.1**.
 Preserve historical **0.1.0**, **0.1.1** and **0.1.2** artifacts.
 Derive installer filenames from `vg_rules/__init__.py`'s `bl_info` version and
