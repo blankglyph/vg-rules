@@ -1,8 +1,11 @@
 # Verification and release gate
 
-The [0.1.4 resubmission candidate](../submission/COMPLIANCE.md) passed the
-release gate. GitHub Actions built both installers, and local verification used
-the same archive bytes. The [changelog](../CHANGELOG.md) lists their hashes.
+The [November 19 0.1.4 candidate](../submission/COMPLIANCE.md) passed the
+local release gate. GitHub Actions built both installers, and local verification used
+the same archive bytes. The updated GitHub links change the extension ZIP hash.
+The rebuilt extension needs fresh hosted and Windows GUI results and product
+captures before submission. The [changelog](../CHANGELOG.md) records which
+builds each check covers.
 
 | Check | Latest recorded result | Scope |
 | --- | --- | --- |
@@ -110,7 +113,8 @@ and final-archive product captures. Missing, failed or stale evidence blocks rel
 Include the pattern/assignment text-selection and editing checks in final GUI
 verification so the combined package is checked for the row-selection fix too.
 The [compliance report](../submission/COMPLIANCE.md) and
-[hosted results](../submission/verification-results.json) record the final hashes.
+[hosted results](../submission/verification-results.json) record the November 19
+installer hashes.
 Workflow artifacts retain detailed diagnostics and the tested ZIPs for 30 days.
 
 ```sh

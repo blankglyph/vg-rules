@@ -169,7 +169,9 @@ def collect(root, evidence):
     except (AssertionError, KeyError, OSError, ValueError) as error:
         blockers.append(f'Submission materials: {error}')
     run_id = os.environ.get('GITHUB_RUN_ID')
-    run_url = f'https://github.com/blankglyph/vg-rules/actions/runs/{run_id}' if run_id else None
+    server_url = os.environ.get('GITHUB_SERVER_URL', 'https://github.com')
+    repository = os.environ.get('GITHUB_REPOSITORY', 'blankglyph/vg-rules')
+    run_url = f'{server_url}/{repository}/actions/runs/{run_id}' if run_id else None
     return {'schema_version': 1, 'generated_utc': datetime.now(timezone.utc).isoformat(),
             'version': version, 'submission_ready': not blockers,
             'extension': {'path': archive.relative_to(root).as_posix(), 'sha256': archive_hash},

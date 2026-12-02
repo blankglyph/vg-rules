@@ -2,6 +2,18 @@
 
 ## 0.1.4 (2026-10-29, development build)
 
+GitHub username update (2026-12-01):
+
+- Update repository and support links to `blankglyph/vg-rules` in the manifest,
+  quick start, guides and submission materials. Generate Actions run links from
+  the workflow's GitHub server and repository.
+- Pass all 25 packaging and release-gate tests with Blender 4.2.23. Build the
+  extension in a temporary directory, pass Blender's official validator and
+  verify the website and quick-start links inside the ZIP.
+- The November 19 evidence covers the installer hashes recorded below. The
+  extension with the updated links needs fresh hosted results, Windows GUI
+  results and product captures before submission.
+
 Resubmission candidate (2026-11-19):
 
 - Point the extension quick start and listing to the guides on `main`. Build
@@ -16,7 +28,7 @@ Resubmission candidate (2026-11-19):
   Prefix default/menu order.
 - Refresh Preview and Apply from the final installed extension in the synthetic
   Demo Shell scene on Blender 4.2.23. Reuse the existing cube thumbnail. The
-  [compliance report](submission/COMPLIANCE.md) records the passing gate.
+  [compliance report](submission/COMPLIANCE.md) records the passing local gate.
 
 - Extension SHA-256: `6f80769a0cb9ddd31304034f5befc7be89b68041ec7707cee8dd1669b402f481`
 - Classic add-on SHA-256: `ef4eb88f5538c611992bbd4bf878c2041016ce6aee5dae2b6e41f8071a44e871`
@@ -29,6 +41,10 @@ checks. Portable records and screenshots are in `submission/`; detailed logs
 are in `tests/.artifacts/resubmission-0.1.4/`. The earlier 0.1.4 ZIPs are retained
 under `dist/history/0.1.4/2026-11-19-before-resubmission/`. The published release
 remains 0.1.2.
+
+The hosted release-gate job ran before the Windows GUI evidence and product
+captures were refreshed. The local gate passed after those records were
+updated for the November 19 hashes.
 
 Blender 5.3 local verification and documentation (2026-11-16):
 
