@@ -1,22 +1,19 @@
 {
-  "generated_utc": "2026-12-02T06:52:42.666329+00:00",
+  "generated_utc": "2026-12-03T18:00:26.843117+00:00",
   "extension_version": "0.1.5",
-  "workflow_run": "https://github.com/blankglyph/vg-rules/actions/runs/46825106705",
-  "method": "Warning and confirmation dialogs were visually reviewed. Cancel and Continue used Blender mouse events. Undo and edits used native Windows input in offline disposable profiles.",
-  "tooltip_hover": {
-    "status": "PASS",
-    "blender": "4.2.23",
-    "archive_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
-    "control": "Keep Rules add button",
-    "text": "Add a Keep pattern to protect matching vertex groups from deletion"
-  },
+  "workflow_run": "https://github.com/blankglyph/vg-rules/actions/runs/46963108170",
+  "method": "Reviewed both shared-mesh dialogs on all three versions. Cancel and Continue used Blender mouse events. Undo and list editing used native Windows input in offline disposable profiles.",
+  "notes": [
+    "The first sandboxed Blender 4.2.1 launch crashed before the dialog. The isolated rerun outside the sandbox completed all 14 checks.",
+    "Blender 4.2.23 used Ctrl+Enter to activate the Keep text editor. Delete and assignment text used double-click on all three versions."
+  ],
   "results": [
     {
       "status": "PASS",
       "blender": "4.2.1",
       "platform": "windows-x64",
-      "archive_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
-      "legacy_sha256": "044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600",
+      "archive_sha256": "9303b80ab8c7ece097fa7c073ff70a22e912a063b1feb1b2d5c702061f2d566d",
+      "legacy_sha256": "9bd7b353cbad02424ad4769b20682a58299769eec049146984d9b6d247efb45f",
       "checks": [
         {
           "name": "legacy_saved_blend_migration",
@@ -44,6 +41,34 @@
         },
         {
           "name": "migration_backups_unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "keep_text_select",
+          "status": "PASS"
+        },
+        {
+          "name": "keep_text_edit",
+          "status": "PASS"
+        },
+        {
+          "name": "keep_move_selected",
+          "status": "PASS"
+        },
+        {
+          "name": "keep_remove_selected",
+          "status": "PASS"
+        },
+        {
+          "name": "delete_text_select_cancel_edit",
+          "status": "PASS"
+        },
+        {
+          "name": "assignment_text_select_edit",
+          "status": "PASS"
+        },
+        {
+          "name": "delete_prefix_default",
           "status": "PASS"
         }
       ],
@@ -90,7 +115,77 @@
         },
         "undo": {
           "file": "submission/verification-images/4.2.1/undo.png",
-          "sha256": "d06e68d52ea2cdf82a737389d2d8291f41ef1fc5cda3b24d17a4f5896027624b",
+          "sha256": "f496ecc4c0c8919997be7db1558faf5c4b5a24f62a885ede071fb1fb8b3094c7",
+          "area": [
+            0,
+            18,
+            1800,
+            1059
+          ]
+        },
+        "keep_text_select": {
+          "file": "submission/verification-images/4.2.1/keep_text_select.png",
+          "sha256": "84aa81da448daac6d6e1611aaeb52d063dbd96a897d78e347665df05f121b0ca",
+          "area": [
+            0,
+            18,
+            1800,
+            1059
+          ]
+        },
+        "keep_text_edit": {
+          "file": "submission/verification-images/4.2.1/keep_text_edit.png",
+          "sha256": "7c7515451fb30e0749bd226d9f04a66bc0ea000f3299c892046f17a26f26bc2f",
+          "area": [
+            0,
+            18,
+            1800,
+            1059
+          ]
+        },
+        "keep_move_selected": {
+          "file": "submission/verification-images/4.2.1/keep_move_selected.png",
+          "sha256": "ab5c7423eb4a056f0fe4a61ec0d6e2f4a510c5502f9d3e5912aa0e8afea4ce76",
+          "area": [
+            0,
+            18,
+            1800,
+            1059
+          ]
+        },
+        "keep_remove_selected": {
+          "file": "submission/verification-images/4.2.1/keep_remove_selected.png",
+          "sha256": "a11d92bc1dd0f20e39cbe38b0134a0032aa53ec3a9fcb435f5d78451039844ec",
+          "area": [
+            0,
+            18,
+            1800,
+            1059
+          ]
+        },
+        "delete_text_select_cancel_edit": {
+          "file": "submission/verification-images/4.2.1/delete_text_select_cancel_edit.png",
+          "sha256": "e1ba4edfbbda3e8d96d48159c5ab641f8097db13dac56a9cbbab5afd0fdfdffc",
+          "area": [
+            0,
+            18,
+            1800,
+            1059
+          ]
+        },
+        "assignment_text_select_edit": {
+          "file": "submission/verification-images/4.2.1/assignment_text_select_edit.png",
+          "sha256": "45f03eebc6e2f1e0735a6e0cffbd7777247134650852cfebfbd1f980981bb70b",
+          "area": [
+            0,
+            18,
+            1800,
+            1059
+          ]
+        },
+        "delete_prefix_default": {
+          "file": "submission/verification-images/4.2.1/delete_prefix_default.png",
+          "sha256": "9bb2322514847c182f336aa663ff54a587c27370c74cbffeaefca0e00b727772",
           "area": [
             0,
             18,
@@ -105,8 +200,8 @@
       "status": "PASS",
       "blender": "4.2.23",
       "platform": "windows-x64",
-      "archive_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
-      "legacy_sha256": "044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600",
+      "archive_sha256": "9303b80ab8c7ece097fa7c073ff70a22e912a063b1feb1b2d5c702061f2d566d",
+      "legacy_sha256": "9bd7b353cbad02424ad4769b20682a58299769eec049146984d9b6d247efb45f",
       "checks": [
         {
           "name": "legacy_saved_blend_migration",
@@ -208,7 +303,7 @@
         },
         "undo": {
           "file": "submission/verification-images/4.2.23/undo.png",
-          "sha256": "2f3e5406091b6280d095e169b308cf4074eabf2743ebc641da20cc8f49c7ca8b",
+          "sha256": "56b22df74f2f1917ffb72606c500a878d62679d95edf31baa52f662c1b4ce673",
           "area": [
             0,
             18,
@@ -218,7 +313,7 @@
         },
         "keep_text_select": {
           "file": "submission/verification-images/4.2.23/keep_text_select.png",
-          "sha256": "70027e806129c712c779521506818fe337b476bafd09619cf442d8f059bfad41",
+          "sha256": "7b429ff0054a65d49215e2ec49c09f7a425cda16b91397a28a2bb82f82a94e62",
           "area": [
             0,
             18,
@@ -228,7 +323,7 @@
         },
         "keep_text_edit": {
           "file": "submission/verification-images/4.2.23/keep_text_edit.png",
-          "sha256": "ce3ace8e21fc67769ec53aea485fff0ead5495d9897a86743409dd7e0afda0d3",
+          "sha256": "262a5d892ee1b5456f9ffa63e8f5b8c29cc1cc3f84db54f974f7fd8a6d1d7eb7",
           "area": [
             0,
             18,
@@ -238,7 +333,7 @@
         },
         "keep_move_selected": {
           "file": "submission/verification-images/4.2.23/keep_move_selected.png",
-          "sha256": "b536abe3e4c2c45d9cccc1133e97ad0451c3447b214b24f2642bddcc4fb8e49c",
+          "sha256": "8a6f3af62f35464261efb8a305c508249f13a0540375c6d50bf266e9edb1ffb0",
           "area": [
             0,
             18,
@@ -248,7 +343,7 @@
         },
         "keep_remove_selected": {
           "file": "submission/verification-images/4.2.23/keep_remove_selected.png",
-          "sha256": "a7958e74e84a2e6ca73ee593efe6cc7d961e0b8ee4a294192d4e302c6b55afd2",
+          "sha256": "d50af1b28929b86bec583e62724cf3dd2e65b622cc28200f327fb8fd389f3756",
           "area": [
             0,
             18,
@@ -258,7 +353,7 @@
         },
         "delete_text_select_cancel_edit": {
           "file": "submission/verification-images/4.2.23/delete_text_select_cancel_edit.png",
-          "sha256": "d32be08c028ac92ed22212fbc9d9702d425e4921c2d1cc5902725641a66e1547",
+          "sha256": "7a872b41499969c863dcf93b58dbb4a50d73056684f422317368b5c299663cc4",
           "area": [
             0,
             18,
@@ -268,7 +363,7 @@
         },
         "assignment_text_select_edit": {
           "file": "submission/verification-images/4.2.23/assignment_text_select_edit.png",
-          "sha256": "bbccfb03cbb0758c91622016b7cc798f6c969532899313164e3fd99459ccd34f",
+          "sha256": "4ffb9f66df0a45424e51f4df273072a180aabeab2d3f6459c10138b90f6aa22f",
           "area": [
             0,
             18,
@@ -278,7 +373,7 @@
         },
         "delete_prefix_default": {
           "file": "submission/verification-images/4.2.23/delete_prefix_default.png",
-          "sha256": "dbf4b09e21d6dd4088fae9e5ce416331aaef53b660802027a692be5cce0af99a",
+          "sha256": "a1b860a41bb4ef21e7dc5942cc0aa117e146b5a40ef7bd5a75718c4249d1c099",
           "area": [
             0,
             18,
@@ -293,8 +388,8 @@
       "status": "PASS",
       "blender": "5.2.0",
       "platform": "windows-x64",
-      "archive_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
-      "legacy_sha256": "044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600",
+      "archive_sha256": "9303b80ab8c7ece097fa7c073ff70a22e912a063b1feb1b2d5c702061f2d566d",
+      "legacy_sha256": "9bd7b353cbad02424ad4769b20682a58299769eec049146984d9b6d247efb45f",
       "checks": [
         {
           "name": "legacy_saved_blend_migration",
@@ -322,6 +417,34 @@
         },
         {
           "name": "migration_backups_unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "keep_text_select",
+          "status": "PASS"
+        },
+        {
+          "name": "keep_text_edit",
+          "status": "PASS"
+        },
+        {
+          "name": "keep_move_selected",
+          "status": "PASS"
+        },
+        {
+          "name": "keep_remove_selected",
+          "status": "PASS"
+        },
+        {
+          "name": "delete_text_select_cancel_edit",
+          "status": "PASS"
+        },
+        {
+          "name": "assignment_text_select_edit",
+          "status": "PASS"
+        },
+        {
+          "name": "delete_prefix_default",
           "status": "PASS"
         }
       ],
@@ -368,7 +491,77 @@
         },
         "undo": {
           "file": "submission/verification-images/5.2.0/undo.png",
-          "sha256": "4cb7ea29ff8921fae9ca473b66cfb6a12cd6cb1eedc700279db92bdb33faca98",
+          "sha256": "c27bc96e22072d94a6e62d5a45e6317349e810ec5828d7453b473c3534a154f4",
+          "area": [
+            0,
+            19,
+            1800,
+            1059
+          ]
+        },
+        "keep_text_select": {
+          "file": "submission/verification-images/5.2.0/keep_text_select.png",
+          "sha256": "d92f8273a03a036e6f6805876bd4540cdf2097889a1e56d2c8584c8b28b92643",
+          "area": [
+            0,
+            19,
+            1800,
+            1059
+          ]
+        },
+        "keep_text_edit": {
+          "file": "submission/verification-images/5.2.0/keep_text_edit.png",
+          "sha256": "d9202f60b6fc5e2d98dfdc5262fd1a690486434abc0f17b5fea0c4572d5cc4bc",
+          "area": [
+            0,
+            19,
+            1800,
+            1059
+          ]
+        },
+        "keep_move_selected": {
+          "file": "submission/verification-images/5.2.0/keep_move_selected.png",
+          "sha256": "f798123e9a410262b541eaa173cff47467f978373c63fe1ff8fa5b34aed94172",
+          "area": [
+            0,
+            19,
+            1800,
+            1059
+          ]
+        },
+        "keep_remove_selected": {
+          "file": "submission/verification-images/5.2.0/keep_remove_selected.png",
+          "sha256": "34a91c40df0f3cc9562e9b6d2607bdea456c85fb6f17ae7e77a7ebeeb9aa1341",
+          "area": [
+            0,
+            19,
+            1800,
+            1059
+          ]
+        },
+        "delete_text_select_cancel_edit": {
+          "file": "submission/verification-images/5.2.0/delete_text_select_cancel_edit.png",
+          "sha256": "ab9a96dabbfe3573a7f384a909831e27c0ee5093d19f15dc1da08d5064676a12",
+          "area": [
+            0,
+            19,
+            1800,
+            1059
+          ]
+        },
+        "assignment_text_select_edit": {
+          "file": "submission/verification-images/5.2.0/assignment_text_select_edit.png",
+          "sha256": "b79c2d8e1f3603e2e8392c87e59db9fe82b74dffd10d5d7c78add4085207887b",
+          "area": [
+            0,
+            19,
+            1800,
+            1059
+          ]
+        },
+        "delete_prefix_default": {
+          "file": "submission/verification-images/5.2.0/delete_prefix_default.png",
+          "sha256": "43559e66933bb169a4e7b764d77c5421ad5e62cd57e79697b3b5cf008f08d4dd",
           "area": [
             0,
             19,

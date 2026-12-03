@@ -10,9 +10,20 @@
 On Windows x64, all 25 packaging and release-gate tests and all eleven headless
 stages passed with Blender 4.2.23. A focused GUI check in that version covered
 ordinary Apply, shared-mesh Cancel and Continue, and Adjust Last Operation.
-The archive evidence below predates this fix. A new submission candidate needs
-all eleven hosted combinations and the required Windows GUI checks against its
-final archive hash.
+
+[GitHub Actions run 46963108170](https://github.com/blankglyph/vg-rules/actions/runs/46963108170)
+passed all eleven hosted combinations. Windows GUI checks passed all fourteen
+checkpoints on each of Blender 4.2.1, 4.2.23, and 5.2.0, including native Undo
+and rule-list editing. The first sandboxed 4.2.1 launch crashed before the dialog.
+An offline rerun in a disposable profile outside the sandbox passed.
+[GUI results](submission/gui-results.json) record the installer and screenshot
+hashes. The hosted extension SHA-256 is
+`9303b80ab8c7ece097fa7c073ff70a22e912a063b1feb1b2d5c702061f2d566d`.
+Blender 4.2.23 validated the hosted extension and produced fresh Preview and
+Apply captures from a synthetic scene using that ZIP. The cube thumbnail was
+reused. The [release gate](submission/COMPLIANCE.md) passed with zero blockers.
+The installers from the initial candidate are archived under
+`dist/history/0.1.5/2026-12-03-before-hosted-46963108170/`.
 
 ### Initial 0.1.5 candidate
 
@@ -35,9 +46,9 @@ switching, update, restart and uninstall.
 
 [GitHub Actions built both 0.1.5 candidates](https://github.com/blankglyph/vg-rules/actions/runs/46825106705)
 from `cc8d925`. All eleven supported platform/version combinations passed
-against the hashes below. Both ZIPs match the source, and Blender 4.2.23
-validated the downloaded extension. The final checks used these hosted ZIPs
-in `dist/`. The earlier local ZIPs are under
+against the hashes below. Both ZIPs matched the source, and Blender 4.2.23
+validated the downloaded extension. The initial release checks used these
+hosted ZIPs. The earlier local ZIPs are under
 `dist/history/0.1.5/2026-12-02-before-hosted-46825106705/`.
 
 - Hosted extension SHA-256 is `fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4`.
@@ -48,14 +59,14 @@ captures. Follow-up Windows GUI runs passed on Blender 4.2.1, 4.2.23 and portabl
 5.2.0 against the hosted 0.1.5 ZIP. All three checked the shared-data warning,
 Cancel, Continue, native Ctrl-Z and saved rule transfer. Blender 4.2.23 also
 passed the seven row-editing checks and displayed the new Keep add-button
-tooltip. Fresh Preview and Apply captures use the same extension ZIP and
+tooltip. Those Preview and Apply captures used the same extension ZIP and
 the existing cube thumbnail.
 
 On Windows with Blender 5.3.0, all eleven supplemental headless stages passed.
 An upgrade from the approved 0.1.4 extension preserved saved rules after a
 full restart and passed Preview and Apply checks. The final release gate
 passed with zero blockers using the refreshed evidence. Blender Extensions
-lists 0.1.4 as approved. [0.1.5 compliance report](submission/COMPLIANCE.md)
+lists 0.1.4 as approved. [Initial candidate compliance report](https://github.com/blankglyph/vg-rules/blob/209ab113582e1546c9771f4ef4ef903568d2b4fe/submission/COMPLIANCE.md)
 
 ## 0.1.4 (2026-10-29, development build)
 

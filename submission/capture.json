@@ -3,7 +3,7 @@
   "blender": "4.2.23 LTS",
   "extension_version": "0.1.5",
   "zip": "dist/blender_extensions/vg_rules-0.1.5.zip",
-  "zip_sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4",
+  "zip_sha256": "9303b80ab8c7ece097fa7c073ff70a22e912a063b1feb1b2d5c702061f2d566d",
   "scene": "VG Rules Synthetic Demo",
   "images": {
     "preview": {

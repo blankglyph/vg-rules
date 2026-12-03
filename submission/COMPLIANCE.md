@@ -1,12 +1,12 @@
 # VG Rules compliance report
 
 Version: **0.1.5**. Submission-ready: **YES**.
-Generated UTC: 2026-12-02T16:24:16.947366+00:00
+Generated UTC: 2026-12-03T18:13:53.863251+00:00
 
-Extension SHA-256: `fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4`
-Gumroad SHA-256: `044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600`
+Extension SHA-256: `9303b80ab8c7ece097fa7c073ff70a22e912a063b1feb1b2d5c702061f2d566d`
+Gumroad SHA-256: `9bd7b353cbad02424ad4769b20682a58299769eec049146984d9b6d247efb45f`
 
-[Hosted verification run](https://github.com/blankglyph/vg-rules/actions/runs/46825106705)
+[Hosted verification run](https://github.com/blankglyph/vg-rules/actions/runs/46963108170)
 
 | Platform | Blender | Actual result |
 | --- | --- | --- |

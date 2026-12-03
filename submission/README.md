@@ -1,7 +1,8 @@
 # VG Rules submission materials
 
 Version **0.1.5** passed the release gate for the exact installers built by
-GitHub Actions. It requires Blender **4.2.1 or later**. Blender Extensions lists
+[GitHub Actions run 46963108170](https://github.com/blankglyph/vg-rules/actions/runs/46963108170).
+It requires Blender **4.2.1 or later**. Blender Extensions lists
 **0.1.4** as approved. [Compliance report](COMPLIANCE.md) ·
 [Blender version history](https://extensions.blender.org/add-ons/vg-rules/versions/)
 

@@ -8,9 +8,9 @@ using the exact installers built by GitHub Actions. Blender Extensions lists
 | --- | --- | --- |
 | Packaging and gate tests | 25 passed with Blender 4.2.23 | Includes official validator rejection and archive/source checks |
 | Hosted integration, runtime and restart suites | All eleven supported platform/version pairs passed | Both final ZIPs, including installed read-only and offline operation |
-| Windows x64 GUI | Passed on Blender 4.2.1, 4.2.23 and portable 5.2.0 | Cancel, Continue, native Ctrl-Z and saved-rule transfer on all three. 4.2.23 also covered the Keep tooltip, rule-row editing, Move/Remove and Delete Prefix. |
+| Windows x64 GUI | All 14 checkpoints passed on each of Blender 4.2.1, 4.2.23 and portable 5.2.0 | Shared-mesh Cancel and Continue, native Ctrl-Z, saved-rule transfer, rule-row editing, Move/Remove and Delete Prefix |
 | Preview and Apply | Captured from the installed final extension on Blender 4.2.23 | Synthetic scene, unchanged cube thumbnail and hash-bound [capture evidence](../submission/capture.json) |
-| Local Blender 5.3.0 coverage | Headless and real upgrade checks passed on Windows x64 | Upgraded from approved 0.1.4 and reopened saved rules after a full restart. See the [5.3 report](blender-5.3.md). |
+| Initial 0.1.5 candidate on Blender 5.3.0 | Headless and real upgrade checks passed on Windows x64 | Upgraded from approved 0.1.4 and reopened saved rules after a full restart. See the [5.3 report](blender-5.3.md). |
 
 GitHub Actions tests the same candidate ZIP on Windows x64, Linux x64, macOS
 Intel and macOS Apple Silicon using pinned official Blender 4.2.1, 4.2.23 and
@@ -18,10 +18,10 @@ Intel and macOS Apple Silicon using pinned official Blender 4.2.1, 4.2.23 and
 Blender 5.2.0 has no official Intel build and is unsupported there. This is an
 explicitly accepted exception, giving eleven required platform/version pairs.
 
-Blender **5.3.0** is additional local Windows coverage. Reproduce the headless
-checks with `tests/run_blender.py --expect-version 5.3.0`. The
-[local report](blender-5.3.md) records the installed build identity and tested
-archive hashes.
+Blender **5.3.0** provided additional local Windows coverage for the initial
+0.1.5 candidate. Run the supplemental headless checks on a candidate with
+`tests/run_blender.py --expect-version 5.3.0`. The [local report](blender-5.3.md)
+records the installed build identity and tested archive hashes.
 
 The workflow builds once, then every job downloads those exact installers.
 It runs Blender's official extension validator, the full source regression and

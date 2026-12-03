@@ -1,94 +1,94 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-02T16:24:16.947366+00:00",
+  "generated_utc": "2026-12-03T18:13:53.863251+00:00",
   "version": "0.1.5",
   "submission_ready": true,
   "extension": {
     "path": "dist/blender_extensions/vg_rules-0.1.5.zip",
-    "sha256": "fb5e4e4f86e5715999d2fa597854cdb683aad00465825ce282163a0a4befe5d4"
+    "sha256": "9303b80ab8c7ece097fa7c073ff70a22e912a063b1feb1b2d5c702061f2d566d"
   },
   "gumroad": {
     "path": "dist/vg_rules-0.1.5.zip",
-    "sha256": "044213d8d8bd4fddd2bc144f112857bce61b3ee826f3c9f86e2d6078fceda600"
+    "sha256": "9bd7b353cbad02424ad4769b20682a58299769eec049146984d9b6d247efb45f"
   },
-  "workflow_run": "https://github.com/blankglyph/vg-rules/actions/runs/46825106705",
+  "workflow_run": "https://github.com/blankglyph/vg-rules/actions/runs/46963108170",
   "matrix": [
     {
       "platform": "linux-x64",
       "blender": "4.2.1",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "linux-x64",
       "blender": "4.2.23",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "linux-x64",
       "blender": "5.2.0",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "macos-arm64",
       "blender": "4.2.1",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "macos-arm64",
       "blender": "4.2.23",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "macos-arm64",
       "blender": "5.2.0",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "macos-x64",
       "blender": "4.2.1",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "macos-x64",
       "blender": "4.2.23",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "windows-x64",
       "blender": "4.2.1",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "windows-x64",
       "blender": "4.2.23",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     },
     {
       "platform": "windows-x64",
       "blender": "5.2.0",
       "status": "PASS",
       "reasons": [],
-      "source_revision": "cc8d925da57d581eba8f12326558ef2b2d5019c5"
+      "source_revision": "913c960512bb6f2bc7f4b63105cd102ffaefca4d"
     }
   ],
   "local_gui": [
